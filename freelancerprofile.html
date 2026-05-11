@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freelancer Profiles</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body>
+  <header class="header">
+    <a href="{% url 'index' %}">Back to Home</a>
+  </header>
+  <main>
+    <h2>Freelancer Profiles</h2>
+    <div class="profile">
+      <h3>John Doe</h3>
+      <p>Skills: Python, Django</p>
+      <p>Rating: 4.8</p>
+    </div>
+  </main>
+</body>
+</html>

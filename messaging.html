@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Posting</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body>
+  <header class="header">
+    <a href="{% url 'index' %}">Back to Home</a>
+  </header>
+  <main>
+    <h2>Post a Job</h2>
+    <form>
+      <label>Job Title:</label>
+      <input type="text" required />
+      <label>Description:</label>
+      <textarea rows="5" required></textarea>
+      <label>Budget:</label>
+      <input type="number" required />
+      <button type="submit">Post Job</button>
+    </form>
+  </main>
+</body>
+</html>

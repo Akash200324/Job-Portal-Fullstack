@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Payment | Job Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .payment-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+        .payment-container h2 {
+            color: #0d6efd;
+            margin-bottom: 15px;
+        }
+        .payment-container p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+        .razorpay-button {
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div class="payment-content">
+            <h2><i class="fas fa-credit-card"></i> Confirm Your Payment</h2>
+            <p>
+                You're subscribing to the
+                <strong>{{ subscription.plan|title }}</strong> plan for your company:
+                <strong>{{ company.name }}</strong>
+            </p>
+
+            <form id="payment-form" method="POST" action="{% url 'payment_success' %}">
+                {% csrf_token %}
+                <input type="hidden" name="subscription_id" value="{{ subscription.id }}">
+                <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id">
+
+                <button type="button" id="pay-button" class="pay-now-btn">
+                    Pay ₹{{ amount|divisibleby:100 }}
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Razorpay Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        const options = {
+            "key": "{{ razorpay_key }}",
+            "amount": "{{ order.amount }}",
+            "currency": "INR",
+            "name": "Job Portal",
+            "description": "{{ subscription.plan|title }} Plan",
+            "order_id": "{{ order.id }}",
+            "prefill": {
+                "name": "{{ company.name }}",
+                "email": "{{ company.email }}"
+            },
+            "theme": {
+                "color": "#F37254"
+            },
+            "handler": function (response) {
+                document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+                document.getElementById('payment-form').submit();
+            }
+        };
+
+        const rzp = new Razorpay(options);
+
+        document.getElementById('pay-button').onclick = function (e) {
+            rzp.open();
+            e.preventDefault();
+        };
+    </script>
+
+    <!-- Optional Styling -->
+    <style>
+        .payment-container {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .payment-content h2 {
+            margin-bottom: 15px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .payment-content p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .pay-now-btn {
+            background-color: #F37254;
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .pay-now-btn:hover {
+            background-color: #e15b3a;
+        }
+    </style>
+</body>
+
+</html>

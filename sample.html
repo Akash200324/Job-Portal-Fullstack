@@ -1,0 +1,139 @@
+i want to know that while clicking view details button that eye button i want to display all details of that candidate what i have given in my applicationform page so next is that i want to download there cv directly by clicking that download button , next change is that i want a button in detaled page that the candidate is shortlised or in review also and it should be displayed on the applicant page and there are other changes also so give me all detailed code and explain what all should i do to make working this if u need any code or databse u can assk me    ok there are some doubt i have
+class Applicant(models.Model):
+    STATUS_CHOICES = [
+        ('in_review', 'In Review'),
+        ('shortlisted', 'Shortlisted'),
+        ('rejected', 'Rejected'),
+    ]
+
+    # Personal Information
+    name = models.CharField(max_length=100)
+    position = models.CharField(max_length=100)
+    gender = models.CharField(max_length=10)
+    address = models.TextField()
+    phone = models.CharField(max_length=15)
+
+    # Educational Background
+    education_10 = models.CharField(max_length=200)
+    education_12 = models.CharField(max_length=200)
+    graduation = models.CharField(max_length=200)
+    others = models.CharField(max_length=200, blank=True, null=True)
+
+    # Professional Information
+    experience = models.CharField(max_length=50)
+    status = models.CharField(
+        max_length=50,
+        choices=STATUS_CHOICES,
+        default='in_review'
+    )
+
+    # Files and Images
+    profile_image = models.ImageField(upload_to='applicants/', blank=True, null=True)
+    cv = models.FileField(upload_to='cvs/', blank=True, null=True)
+    previous_work = models.FileField(upload_to='work/', blank=True, null=True)
+
+    # Timestamps
+    applied_date = models.DateTimeField(default=timezone.now)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        ordering = ['-applied_date'] this is my models.py ,
+def application(request):
+    if request.method == 'POST':
+        try:
+            # Clear any existing messages
+            storage = messages.get_messages(request)
+            storage.used = True
+
+            # Validate required files
+            required_files = ['profile_image', 'cv', 'previous_work']
+            missing_files = [f for f in required_files if f not in request.FILES]
+            if missing_files:
+                messages.error(request, f"Missing required files: {', '.join(missing_files)}")
+                return render(request, 'user/applicationform.html')
+
+            # Validate required fields
+            required_fields = [
+                'firstName', 'lastName', 'gender', 'address', 'phone',
+                'education10', 'education12', 'graduation', 'position'
+            ]
+            missing_fields = [f for f in required_fields if not request.POST.get(f)]
+            if missing_fields:
+                messages.error(request, f"Missing required fields: {', '.join(missing_fields)}")
+                return render(request, 'user/applicationform.html')
+
+            # Process the form data
+            full_name = ' '.join(filter(None, [
+                request.POST['firstName'],
+                request.POST.get('middleName', ''),
+                request.POST['lastName']
+            ]))
+
+            # Create new applicant instance
+            applicant = Applicant(
+                name=full_name,
+                position=request.POST['position'],
+                gender=request.POST['gender'],
+                address=request.POST['address'],
+                phone=request.POST['phone'],
+                education_10=request.POST['education10'],
+                education_12=request.POST['education12'],
+                graduation=request.POST['graduation'],
+                others=request.POST.get('others', ''),
+                experience=f"{request.POST.get('experience', '0')} Months",
+                profile_image=request.FILES['profile_image'],
+                cv=request.FILES['cv'],
+                previous_work=request.FILES['previous_work']
+            )
+
+            # Save the applicant
+            applicant.save()
+
+            # Add success message
+            messages.success(
+                request,
+                'Your application has been submitted successfully! We will review it and get back to you soon.'
+            )
+
+            # Redirect to success page
+            return redirect('application_success')
+
+        except Exception as e:
+            # Log the error (you should set up proper logging)
+            print(f"Error processing application: {str(e)}")
+
+            # Clear existing messages and add error message
+            storage = messages.get_messages(request)
+            storage.used = True
+
+            messages.error(
+                request,
+                'There was an error processing your application. Please check all fields and try again.'
+            )
+            return render(request, 'user/applicationform.html')
+
+    # For GET requests
+    return render(request, 'user/applicationform.html')
+
+def applicant(request):
+    # Get all applicants
+    applicants = Applicant.objects.all()
+
+    # Calculate statistics
+    stats = {
+        'total_applicants': applicants.count(),
+        'shortlisted': applicants.filter(status='shortlisted').count(),
+        'in_review': applicants.filter(status='in_review').count(),
+    }
+
+    # Get recent applications
+    recent_applications = applicants.order_by('-applied_date')[:10]
+
+    context = {
+        **stats,
+        'recent_applications': recent_applications,
+    }
+
+    return render(request, 'company/applicant.html', context) these are my  both views.py  so i want to fetch data from these detaiels and i want to display as i given above of that so give me full detailed code and it should be working

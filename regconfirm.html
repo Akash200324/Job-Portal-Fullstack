@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to JobPortal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #2ecc71, #27ae60, #16a085);
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .welcome-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .choice-cards {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .choice-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            width: 400px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .choice-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .choice-card i {
+            font-size: 48px;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .choice-card h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .choice-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .choice-card .features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .choice-card .features li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .choice-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .choice-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-section">
+            <h1>Welcome to JobPortal</h1>
+            <p>Choose how you'd like to join our community of professionals and companies. Whether you're looking for opportunities or seeking talent, we've got you covered.</p>
+        </div>
+
+        <div class="choice-cards">
+            <div class="choice-card">
+                <i class="fas fa-user-tie"></i>
+                <h2>I'm a Job Seeker</h2>
+                <p>Looking for your next career opportunity? Join as a job seeker to explore positions that match your skills and aspirations.</p>
+                <div class="features">
+                    <ul>
+                        <li>Create a professional profile</li>
+                        <li>Apply to relevant jobs</li>
+                        <li>Connect with top companies</li>
+                        <li>Track your applications</li>
+                    </ul>
+                </div>
+                <a href="{% url 'user_reg' %}" class="choice-btn">Register as Job Seeker</a>
+            </div>
+
+            <div class="choice-card">
+                <i class="fas fa-building"></i>
+                <h2>I'm a Company</h2>
+                <p>Looking to hire talented professionals? Create a company profile to start posting jobs and finding the perfect candidates.</p>
+                <div class="features">
+                    <ul>
+                        <li>Post job opportunities</li>
+                        <li>Browse candidate profiles</li>
+                        <li>Manage applications</li>
+                        <li>Build your employer brand</li>
+                    </ul>
+                </div>
+                <a href="{% url 'company_reg' %}" class="choice-btn">Register as Company</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

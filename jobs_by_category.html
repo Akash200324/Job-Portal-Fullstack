@@ -1,0 +1,22 @@
+<!-- templates/jobs_by_category.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ category_name }} Jobs</title>
+</head>
+<body>
+  <h1>Jobs in {{ category_name }}</h1>
+
+  {% if jobs %}
+    <ul>
+      {% for job in jobs %}
+        <li>
+          <strong>{{ job.title }}</strong> – {{ job.location }} – {{ job.salary }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No jobs found in this category.</p>
+  {% endif %}
+</body>
+</html>
